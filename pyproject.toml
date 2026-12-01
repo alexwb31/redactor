@@ -1,0 +1,26 @@
+[project]
+name = "redactor"
+version = "0.1.0"
+description = "Locally redact personal identities from documents before sending them to cloud LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # PyMuPDF 2.x (MuPDF 1.28) shifts text that follows a redaction to the left;
+    # tests/test_formats.py::test_pdf_layout_preserved guards against that.
+    "pymupdf>=1.24,<2",
+    "python-docx>=1.1",
+    "rapidfuzz>=3.0",
+]
+
+[project.scripts]
+redactor = "redactor.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

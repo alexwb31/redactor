@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Mapping files contain the real identities -- never commit them.
+*map*.json
+*.redacted.*
